@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuneyy 💜 | Gham Chhaya</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ padding:24px 14px 40px;
+ text-align:center;
+ color:#79629a;
+ background:linear-gradient(145deg,#f5f0fc,#fff 55%,#eee6f8);
+ font-family:"Cormorant Garamond",Georgia,serif;
+}
+
+.greeting{
+ margin:8px 0 4px;
+ font-family:"Great Vibes",cursive;
+ font-size:clamp(34px,7vw,49px);
+ color:#8669aa;
+}
+
+.clock{
+ font-size:25px;
+ letter-spacing:3px;
+ color:#80699e;
+}
+
+.zone{
+ margin-top:2px;
+ font:11px Arial,sans-serif;
+ letter-spacing:1px;
+ color:#aa9abd;
+}
+
+.cover{
+ position:relative;
+ width:min(340px,90vw);
+ height:min(470px,124vw);
+ min-height:390px;
+ margin:25px auto 16px;
+ overflow:hidden;
+ border:7px solid white;
+ border-radius:8px 18px 18px 8px;
+ background:#d9c9eb;
+ box-shadow:8px 12px 28px rgba(91,70,120,.19);
+}
+
+.cover img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.ribbon{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ transition:opacity .55s ease,transform .7s ease;
+}
+
+.ribbon:before,.ribbon:after{
+ content:"";
+ position:absolute;
+ background:rgba(220,197,239,.94);
+}
+
+.ribbon:before{
+ top:0;
+ bottom:0;
+ left:calc(50% - 12px);
+ width:24px;
+}
+
+.ribbon:after{
+ left:0;
+ right:0;
+ top:calc(50% - 12px);
+ height:24px;
+}
+
+.bow{
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ font-size:57px;
+ transition:transform .6s ease,opacity .5s ease;
+}
+
+.front.opening .ribbon{
+ opacity:0;
+ transform:scale(1.08);
+}
+
+.front.opening .bow{
+ opacity:0;
+ transform:translate(-50%,-50%) rotate(-25deg) scale(.6);
+}
+
+button{
+ border:1px solid #cbb8df;
+ border-radius:30px;
+ padding:11px 23px;
+ margin:7px;
+ background:#a88bc5;
+ color:white;
+ font-family:"Cormorant Garamond",serif;
+ font-size:17px;
+ letter-spacing:1px;
+ cursor:pointer;
+}
+
+button:hover{background:#9273b2}
+
+.book{
+ display:none;
+ max-width:760px;
+ margin:24px auto 0;
+ animation:appear .55s ease both;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.book-heading{
+ margin:4px 0 16px;
+ font-family:"Great Vibes",cursive;
+ font-size:42px;
+ font-weight:400;
+ color:#8669aa;
+}
+
+.pages{
+ padding:22px 16px 24px;
+ border:1px solid #e7dcef;
+ border-radius:8px;
+ background:white;
+ box-shadow:0 8px 24px rgba(91,70,120,.10);
+}
+
+.page-number{
+ font:11px Arial,sans-serif;
+ letter-spacing:2px;
+ color:#ad9abe;
+}
+
+.photo{
+ width:min(290px,82%);
+ aspect-ratio:4/4.6;
+ padding:7px;
+ object-fit:cover;
+ background:#f6f1fa;
+ border:1px solid #e5d9ee;
+}
+
+.page-title{
+ margin:18px 0 4px;
+ font-family:"Great Vibes",cursive;
+ font-size:36px;
+ font-weight:400;
+ color:#8b70a9;
+}
+
+.caption{
+ font-size:19px;
+ color:#9784aa;
+}
+
+.song-name{
+ margin:12px 0 9px;
+ font-size:20px;
+ color:#896eaa;
+}
+
+audio{
+ width:min(340px,90%);
+ height:38px;
+}
+
+@media(max-width:420px){
+ .cover{min-height:370px}
+ .pages{padding-left:10px;padding-right:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="greeting" id="greeting">
+Good Morning Yuneyy🫶🤍💫
+</div>
+
+<div class="clock" id="clock">00:00:00 AM</div>
+<div class="zone" id="zone">Local time</div>
+
+<main>
+
+<section class="front" id="front">
+
+<div class="cover">
+<img src="ghamchhaya-cover.jpg" alt="Gham Chhaya cover">
+<div class="ribbon"></div>
+<div class="bow">🎀</div>
+</div>
+
+<button onclick="openBook()">TAP TO OPEN ♡</button>
+
+</section>
+
+<section class="book" id="book">
+
+<h1 class="book-heading" id="bookGreeting">
+For Yuneyy 💜
+</h1>
+
+<div class="pages">
+
+<p class="page-number" id="number">PAGE 1 / 6</p>
+
+<img class="photo" id="photo"
+src="image1.jpg" alt="Yuneyy's photo">
+
+<h2 class="page-title" id="title">
+Beautiful Memory ♡
+</h2>
+
+<p class="caption" id="caption">
+A little moment to remember.
+</p>
+
+<div class="song-name" id="songName">
+♫ Favourite Song 1
+</div>
+
+<audio id="music" controls preload="metadata"></audio>
+
+</div>
+
+<button id="backBtn" onclick="previous()">← BACK</button>
+<button id="nextBtn" onclick="next()">NEXT →</button>
+
+<br>
+
+<button onclick="closeBook()">CLOSE BOOK 🎀</button>
+
+</section>
+
+</main>
+
+<script>
+
+const pages=[
+{
+img:"image1.jpg",
+song:"song1.mp3",
+name:"Favourite Song 1",
+title:"Beautiful Memory ♡",
+caption:"A little moment to remember."
+},
+{
+img:"image2.jpg",
+song:"song2.mp3",
+name:"Favourite Song 2",
+title:"Sweet Smile ♡",
+caption:"A smile full of sunshine."
+},
+{
+img:"image3.jpg",
+song:"song3.mp3",
+name:"Favourite Song 3",
+title:"Little Happiness",
+caption:"Keep shining always."
+},
+{
+img:"image4.jpg",
+song:"song4.mp3",
+name:"Favourite Song 4",
+title:"Dreamy Moments",
+caption:"A page full of happiness."
+},
+{
+img:"image5.jpg",
+song:"song5.mp3",
+name:"Favourite Song 5",
+title:"Golden Memories",
+caption:"Memories worth keeping."
+},
+{
+img:"image6.jpg",
+song:"song6.mp3",
+name:"Favourite Song 6",
+title:"Forever a Fan 💜",
+caption:"Six pages, endless love."
+}
+];
+
+let page=0;
+const music=document.getElementById("music");
+
+/* ORIGINAL TIME LOGIC - UNCHANGED */
+
+function updateTime(){
+
+const now=new Date();
+const h=now.getHours();
+let greeting;
+
+if(h>=5&&h<12)
+greeting="Good Morning Yuneyy🫶🤍💫";
+
+else if(h>=12&&h<17)
+greeting="Good afternoon Yuneyy😻🎀";
+
+else if(h>=17&&h<21)
+greeting="Good Evening Yuneyy🌷✨";
+
+else
+greeting="Good night Yuneyy😴💤🌙";
+
+const time=new Intl.DateTimeFormat("en-US",{
+hour:"2-digit",
+minute:"2-digit",
+second:"2-digit",
+hour12:true
+}).format(now);
+
+document.getElementById("greeting").textContent=greeting;
+document.getElementById("bookGreeting").textContent=greeting;
+document.getElementById("clock").textContent=time;
+
+document.getElementById("zone").textContent=
+Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+}
+
+updateTime();
+setInterval(updateTime,1000);
+
+/* BOOK FUNCTIONS */
+
+function openBook(){
+
+const front=document.getElementById("front");
+
+front.classList.add("opening");
+
+setTimeout(()=>{
+
+front.style.display="none";
+document.getElementById("book").style.display="block";
+
+page=0;
+showPage();
+
+},550);
+
+}
+
+function showPage(){
+
+const p=pages[page];
+
+document.getElementById("photo").src=p.img;
+document.getElementById("number").textContent=
+`PAGE ${page+1} / 6`;
+
+document.getElementById("title").textContent=p.title;
+document.getElementById("caption").textContent=p.caption;
+document.getElementById("songName").textContent="♫ "+p.name;
+
+document.getElementById("nextBtn").textContent=
+page===pages.length-1?"FINISH ♡":"NEXT →";
+
+document.getElementById("backBtn").disabled=page===0;
+
+document.getElementById("backBtn").style.opacity=
+page===0?".45":"1";
+
+music.pause();
+music.currentTime=0;
+music.src=p.song;
+music.load();
+
+music.play().catch(()=>{});
+
+}
+
+function next(){
+
+if(page===pages.length-1){
+closeBook();
+return;
+}
+
+page++;
+showPage();
+
+}
+
+function previous(){
+
+if(page>0){
+page--;
+showPage();
+}
+
+}
+
+function closeBook(){
+
+music.pause();
+music.currentTime=0;
+
+document.getElementById("book").style.display="none";
+
+const front=document.getElementById("front");
+
+front.classList.remove("opening");
+front.style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
